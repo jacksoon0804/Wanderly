@@ -4,10 +4,10 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   Pressable,
-  ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
+import { ScrollView as GHScrollView } from 'react-native-gesture-handler';
 import { Image } from 'expo-image';
 import { colors, spacing } from '../../theme';
 import { PlaceImageViewer } from './PlaceImageViewer';
@@ -43,9 +43,11 @@ export function PlaceImageCarousel({
 
   return (
     <View style={styles.wrap}>
-      <ScrollView
+      <GHScrollView
         horizontal
         pagingEnabled
+        nestedScrollEnabled
+        directionalLockEnabled
         showsHorizontalScrollIndicator={false}
         bounces
         scrollEventThrottle={16}
@@ -69,7 +71,7 @@ export function PlaceImageCarousel({
             />
           </Pressable>
         ))}
-      </ScrollView>
+      </GHScrollView>
 
       <View style={styles.dots} pointerEvents="none">
         {images.map((_, index) => (
