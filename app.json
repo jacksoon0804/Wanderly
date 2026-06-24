@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Wanderly",
+    "slug": "wanderly",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FBF7F4"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wanderly.app"
+    },
+    "android": {
+      "package": "com.wanderly.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FBF7F4",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-image"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "41407575-1f56-41d4-a6e3-438bcdc6f5d5"
+      }
+    }
+  }
+}
