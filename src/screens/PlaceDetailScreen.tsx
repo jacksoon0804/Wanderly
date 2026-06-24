@@ -139,43 +139,47 @@ export function PlaceDetailScreen() {
         <BottomSheetFooter {...props} bottomInset={insets.bottom}>
           <View style={styles.footer}>
             <View style={styles.secondaryRow}>
-              <TouchableOpacity
-                onPress={handleShare}
-                activeOpacity={0.85}
-                style={styles.secondaryAction}
-              >
-                <Share2
-                  size={18}
-                  color={colors.textPrimary}
-                  strokeWidth={2}
-                />
-                <Text style={styles.secondaryLabel}>Share</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                onPress={handleToggleSave}
-                activeOpacity={0.85}
-                style={[
-                  styles.secondaryAction,
-                  isSaved && styles.secondaryActionSaved,
-                ]}
-              >
-                <Bookmark
-                  size={18}
-                  color={isSaved ? colors.primary : colors.textPrimary}
-                  fill={isSaved ? colors.primary : 'transparent'}
-                  strokeWidth={2}
-                />
-                <Text
-                  style={[
-                    styles.secondaryLabel,
-                    isSaved && styles.secondaryLabelSaved,
-                  ]}
-                  numberOfLines={1}
+              <View style={styles.secondaryActionWrap}>
+                <TouchableOpacity
+                  onPress={handleShare}
+                  activeOpacity={0.85}
+                  style={styles.secondaryAction}
                 >
-                  {isSaved ? 'Saved' : 'Save for later'}
-                </Text>
-              </TouchableOpacity>
+                  <Share2
+                    size={18}
+                    color={colors.textPrimary}
+                    strokeWidth={2}
+                  />
+                  <Text style={styles.secondaryLabel}>Share</Text>
+                </TouchableOpacity>
+              </View>
+
+              <View style={styles.secondaryActionWrap}>
+                <TouchableOpacity
+                  onPress={handleToggleSave}
+                  activeOpacity={0.85}
+                  style={[
+                    styles.secondaryAction,
+                    isSaved && styles.secondaryActionSaved,
+                  ]}
+                >
+                  <Bookmark
+                    size={18}
+                    color={isSaved ? colors.primary : colors.textPrimary}
+                    fill={isSaved ? colors.primary : 'transparent'}
+                    strokeWidth={2}
+                  />
+                  <Text
+                    style={[
+                      styles.secondaryLabel,
+                      isSaved && styles.secondaryLabelSaved,
+                    ]}
+                    numberOfLines={1}
+                  >
+                    {isSaved ? 'Saved' : 'Save for later'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
             </View>
 
             <TouchableOpacity
@@ -202,6 +206,7 @@ export function PlaceDetailScreen() {
                 {isInPlan ? 'Remove from Plan' : 'Add to Plan'}
               </Text>
             </TouchableOpacity>
+            
           </View>
         </BottomSheetFooter>
       );
@@ -261,21 +266,11 @@ export function PlaceDetailScreen() {
         <BottomSheetScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
+          enableFooterMarginAdjustment
           keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled
+          overScrollMode="always"
         >
-          <View style={styles.scrollHeader}>
-            <TouchableOpacity
-              onPress={handleClose}
-              activeOpacity={0.85}
-              hitSlop={12}
-              accessibilityRole="button"
-              accessibilityLabel="Close place details"
-              style={styles.closeButton}
-            >
-              <X size={22} color={colors.textPrimary} />
-            </TouchableOpacity>
-          </View>
-
           <PlaceImageCarousel
             images={galleryImages}
             placeName={place.name}
@@ -328,6 +323,19 @@ export function PlaceDetailScreen() {
             </View>
           </View>
         </BottomSheetScrollView>
+
+        <View style={styles.sheetCloseOverlay} pointerEvents="box-none">
+          <TouchableOpacity
+            onPress={handleClose}
+            activeOpacity={0.85}
+            hitSlop={12}
+            accessibilityRole="button"
+            accessibilityLabel="Close place details"
+            style={styles.closeButton}
+          >
+            <X size={22} color={colors.textPrimary} />
+          </TouchableOpacity>
+        </View>
       </BottomSheet>
     </View>
   );
@@ -376,11 +384,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     paddingBottom: spacing.md,
   },
-  scrollHeader: {
-    alignItems: 'flex-end',
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.sm,
+  sheetCloseOverlay: {
+    position: 'absolute',
+    top: spacing.md,
+    right: spacing.lg,
+    zIndex: 10,
+    elevation: 10,
   },
   closeButton: {
     width: 40,
@@ -494,16 +503,21 @@ const styles = StyleSheet.create({
   },
   secondaryRow: {
     flexDirection: 'row',
+    width: '100%',
     gap: spacing.sm,
   },
-  secondaryAction: {
+  secondaryActionWrap: {
     flex: 1,
+    minWidth: 0,
+  },
+  secondaryAction: {
+    width: '100%',
     height: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    paddingHorizontal: 8,
+    paddingHorizontal: 12,
     borderRadius: radius.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
