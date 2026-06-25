@@ -25,7 +25,7 @@ import { usePlaces } from '../hooks/usePlaces';
 import { useFilteredPlaces } from '../hooks/useItineraryTimeline';
 import { useExploreStore } from '../store/useExploreStore';
 import { usePlanStore } from '../store/usePlanStore';
-import { useToastStore } from '../store/useUIStore';
+import { useToastStore } from '../store/useToastStore';
 import { toastMessages } from '../utils/toastMessages';
 import { Place } from '../types/place';
 import { colors, spacing, typography } from '../theme';

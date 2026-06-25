@@ -8,7 +8,7 @@ import Animated, {
 import { Info, LucideIcon, RotateCcw, Sparkles } from 'lucide-react-native';
 import { colors, radius, shadows, spacing, typography } from '../../theme';
 import { TAB_BAR_HEIGHT } from '../../utils/constants';
-import { ToastVariant, useToastStore } from '../../store/useUIStore';
+import { ToastVariant, useToastStore } from '../../store/useToastStore';
 
 const VARIANT_CONFIG: Record<
   ToastVariant,

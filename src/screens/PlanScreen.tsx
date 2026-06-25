@@ -24,7 +24,7 @@ import { Button } from '../components/ui/Button';
 import { usePlaces } from '../hooks/usePlaces';
 import { useItineraryTimeline } from '../hooks/useItineraryTimeline';
 import { usePlanStore } from '../store/usePlanStore';
-import { useToastStore } from '../store/useUIStore';
+import { useToastStore } from '../store/useToastStore';
 import { toastMessages } from '../utils/toastMessages';
 import { colors, shadows, spacing, typography } from '../theme';
 import { ItineraryStop } from '../types/place';

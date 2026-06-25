@@ -13,7 +13,7 @@ import { ArrowLeft, Clock, MapPin, Share2, Wallet } from 'lucide-react-native';
 import { usePlaces } from '../hooks/usePlaces';
 import { useItineraryTimeline } from '../hooks/useItineraryTimeline';
 import { usePlanStore } from '../store/usePlanStore';
-import { useToastStore } from '../store/useUIStore';
+import { useToastStore } from '../store/useToastStore';
 import { colors, radius, shadows, spacing, typography } from '../theme';
 import { formatDuration, formatTimeFromMinutes } from '../utils/time';
 import { estimateTotalCost } from '../utils/cost';

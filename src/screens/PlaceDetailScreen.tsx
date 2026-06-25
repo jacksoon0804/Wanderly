@@ -31,7 +31,7 @@ import {
 import { usePlaces } from '../hooks/usePlaces';
 import { usePlanStore } from '../store/usePlanStore';
 import { useSavedStore } from '../store/useSavedStore';
-import { useToastStore } from '../store/useUIStore';
+import { useToastStore } from '../store/useToastStore';
 import { toastMessages } from '../utils/toastMessages';
 import { RootStackParamList } from '../navigation/types';
 import { colors, radius, shadows, spacing, typography } from '../theme';
