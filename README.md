@@ -19,8 +19,7 @@
 
 ## Repository
 
-> **GitHub:** Replace this with your public repository URL before submission.  
-> Example: `https://github.com/Jacksoon0804/wanderly`
+> **GitHub:** `https://github.com/Jacksoon0804/wanderly`
 
 ## Table of contents
 
